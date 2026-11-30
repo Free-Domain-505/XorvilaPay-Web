@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Crisp elevated white-theme glass surfaces */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(109, 40, 217, 0.09);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 28px -12px rgba(91, 33, 182, 0.08);
+  transition: box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .glass-panel {
+  background: rgba(20, 18, 36, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(139, 92, 246, 0.16);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 12px 32px -14px rgba(0, 0, 0, 0.45);
+}
+
+.glass-sidebar {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.dark .glass-sidebar {
+  background: rgba(15, 13, 28, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-right: 1px solid rgba(139, 92, 246, 0.14);
+}
+
+.xorvila-ambient-bg {
+  background-color: #f8f8fc;
+  background-image:
+    radial-gradient(at 12% 4%, rgba(124, 58, 237, 0.065) 0px, transparent 46%),
+    radial-gradient(at 90% 8%, rgba(99, 102, 241, 0.05) 0px, transparent 42%),
+    radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.035) 0px, transparent 50%);
+}
+
+.dark .xorvila-ambient-bg {
+  background-color: #0b0a14;
+  background-image:
+    radial-gradient(at 14% 8%, rgba(124, 58, 237, 0.15) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(79, 70, 229, 0.12) 0px, transparent 44%);
+}
+
+/* Smooth compositor-only scan beam for Dynamic QR display */
+@keyframes qrScanBeam {
+  0% {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(188px);
+    opacity: 0;
+  }
+}
+
+.qr-scan-beam {
+  animation: qrScanBeam 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes indeterminateBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-indeterminate {
+  animation: indeterminateBar 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes checkCircleDraw {
+  0% {
+    stroke-dashoffset: 166;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes checkMarkDraw {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes burstParticle {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, -36px)) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes checkoutEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-check-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: checkCircleDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-check-tick {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: checkMarkDraw 0.38s 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-burst-particle {
+  animation: burstParticle 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-checkout-enter {
+  animation: checkoutEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+

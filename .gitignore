@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.xorvila-data/
+*.db
+*.db-wal
+*.db-shm
+

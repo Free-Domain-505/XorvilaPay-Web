@@ -1,0 +1,6 @@
+{
+  "name": "Xorvila Pay",
+  "description": "Sandbox-first UPI payment gateway dashboard, API backend, read-only FamPay email observer, reconciliation engine, and signed webhook delivery platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
